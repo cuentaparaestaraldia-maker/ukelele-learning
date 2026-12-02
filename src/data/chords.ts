@@ -1,0 +1,255 @@
+import type { ChordDefinition, LeftFinger, RightFinger } from '../types/music';
+
+export const LEFT_FINGER_INFO: Record<
+  LeftFinger,
+  { name: string; short: string; color: string; bgClass: string; textClass: string; borderClass: string }
+> = {
+  0: {
+    name: 'Al aire',
+    short: '0',
+    color: '#6B7280',
+    bgClass: 'bg-stone-200',
+    textClass: 'text-stone-700',
+    borderClass: 'border-stone-300',
+  },
+  1: {
+    name: 'Índice',
+    short: '1',
+    color: '#2563EB',
+    bgClass: 'bg-blue-500',
+    textClass: 'text-white',
+    borderClass: 'border-blue-600',
+  },
+  2: {
+    name: 'Medio',
+    short: '2',
+    color: '#059669',
+    bgClass: 'bg-emerald-500',
+    textClass: 'text-white',
+    borderClass: 'border-emerald-600',
+  },
+  3: {
+    name: 'Anular',
+    short: '3',
+    color: '#D97706',
+    bgClass: 'bg-amber-500',
+    textClass: 'text-white',
+    borderClass: 'border-amber-600',
+  },
+  4: {
+    name: 'Meñique',
+    short: '4',
+    color: '#7C3AED',
+    bgClass: 'bg-violet-500',
+    textClass: 'text-white',
+    borderClass: 'border-violet-600',
+  },
+};
+
+export const RIGHT_FINGER_INFO: Record<
+  RightFinger,
+  { label: string; short: string; detail: string; bgClass: string; textClass: string }
+> = {
+  P: {
+    label: 'Pulgar (P)',
+    short: 'P',
+    detail: 'Baja suavemente con el lateral/yema del pulgar',
+    bgClass: 'bg-rose-500',
+    textClass: 'text-white',
+  },
+  I: {
+    label: 'Índice (I)',
+    short: 'I',
+    detail: 'Pulsa la cuerda hacia arriba con la yema del índice',
+    bgClass: 'bg-blue-500',
+    textClass: 'text-white',
+  },
+  M: {
+    label: 'Medio (M)',
+    short: 'M',
+    detail: 'Pulsa la cuerda hacia arriba con la yema del dedo medio',
+    bgClass: 'bg-emerald-500',
+    textClass: 'text-white',
+  },
+  A: {
+    label: 'Anular (A)',
+    short: 'A',
+    detail: 'Pulsa la 1ª cuerda (A) con la yema del anular',
+    bgClass: 'bg-violet-500',
+    textClass: 'text-white',
+  },
+  I_uñas: {
+    label: 'Índice (uñas ↓)',
+    short: 'I↓',
+    detail: 'Baja golpeando con la parte trasera de la uña del índice',
+    bgClass: 'bg-blue-600',
+    textClass: 'text-white',
+  },
+  I_yema: {
+    label: 'Índice (yema ↑)',
+    short: 'I↑',
+    detail: 'Sube rozando las cuerdas con la yema del dedo índice',
+    bgClass: 'bg-sky-500',
+    textClass: 'text-white',
+  },
+  Palma: {
+    label: 'Palma + Uñas (✕)',
+    short: '✕',
+    detail: 'Golpe percusivo (chuck): roza con las uñas y apaga al instante con la palma',
+    bgClass: 'bg-stone-800',
+    textClass: 'text-white',
+  },
+};
+
+export const STRING_NAMES = ['G', 'C', 'E', 'A'] as const;
+export const STRING_FULL_NAMES = [
+  '4ª (G - Sol)',
+  '3ª (C - Do)',
+  '2ª (E - Mi)',
+  '1ª (A - La)',
+] as const;
+
+/** Afinación estándar ukelele soprano (High-G): G4, C4, E4, A4 */
+export const SOPRANO_OPEN_FREQS = [392.0, 261.63, 329.63, 440.0] as const;
+export const SOPRANO_OPEN_MIDI = [67, 60, 64, 69] as const; // G4=67, C4=60, E4=64, A4=69
+
+export const CHORDS: ChordDefinition[] = [
+  {
+    id: 'C',
+    name: 'C',
+    fullName: 'Do Mayor',
+    category: 'basico',
+    difficulty: 1,
+    frets: [0, 0, 0, 3],
+    fingers: [0, 0, 0, 3],
+    notes: ['G', 'C', 'E', 'C'],
+    tip: '¡El acorde más fácil! Usa el dedo 3 (Anular) en el traste 3 de la 1ª cuerda (A). Así te quedan libres los dedos 1 y 2 para cambiar rápido a F o Am.',
+  },
+  {
+    id: 'Am',
+    name: 'Am',
+    fullName: 'La Menor',
+    category: 'basico',
+    difficulty: 1,
+    frets: [2, 0, 0, 0],
+    fingers: [2, 0, 0, 0],
+    notes: ['A', 'C', 'E', 'A'],
+    tip: 'Coloca la punta del dedo 2 (Medio) en el traste 2 de la 4ª cuerda (G). Arquea bien el dedo para no tocar la 3ª cuerda (C).',
+  },
+  {
+    id: 'F',
+    name: 'F',
+    fullName: 'Fa Mayor',
+    category: 'basico',
+    difficulty: 1,
+    frets: [2, 0, 1, 0],
+    fingers: [2, 0, 1, 0],
+    notes: ['A', 'C', 'F', 'A'],
+    tip: 'Desde Am (dedo 2 en G2), solo tienes que añadir el dedo 1 (Índice) en el traste 1 de la 2ª cuerda (E). ¡Cuidado de no rozar la cuerda A!',
+  },
+  {
+    id: 'G',
+    name: 'G',
+    fullName: 'Sol Mayor',
+    category: 'basico',
+    difficulty: 1,
+    frets: [0, 2, 3, 2],
+    fingers: [0, 1, 3, 2],
+    notes: ['G', 'D', 'G', 'B'],
+    tip: 'Forma un triángulo: dedo 1 (Índice) en C2, dedo 2 (Medio) en A2 y dedo 3 (Anular) en E3. Gira ligeramente la muñeca hacia el clavijero.',
+  },
+  {
+    id: 'G7',
+    name: 'G7',
+    fullName: 'Sol Séptima',
+    category: 'septima',
+    difficulty: 1,
+    frets: [0, 2, 1, 2],
+    fingers: [0, 2, 1, 3],
+    notes: ['G', 'D', 'F', 'B'],
+    tip: 'Triángulo invertido respecto a G: dedo 1 (Índice) en E1, dedo 2 (Medio) en C2 y dedo 3 (Anular) en A2. Suena muy bien antes de volver a C.',
+  },
+  {
+    id: 'Dm',
+    name: 'Dm',
+    fullName: 'Re Menor',
+    category: 'menor',
+    difficulty: 2,
+    frets: [2, 2, 1, 0],
+    fingers: [2, 3, 1, 0],
+    notes: ['A', 'D', 'F', 'A'],
+    tip: 'Parte desde F (dedos 2 y 1) y mete el dedo 3 (Anular) justo debajo del dedo 2, en el traste 2 de la 3ª cuerda (C).',
+  },
+  {
+    id: 'Em',
+    name: 'Em',
+    fullName: 'Mi Menor',
+    category: 'menor',
+    difficulty: 2,
+    frets: [0, 4, 3, 2],
+    fingers: [0, 3, 2, 1],
+    notes: ['G', 'E', 'G', 'B'],
+    tip: 'Una escalera diagonal muy cómoda: dedo 1 en A2, dedo 2 en E3 y dedo 3 en C4.',
+  },
+  {
+    id: 'D',
+    name: 'D',
+    fullName: 'Re Mayor',
+    category: 'intermedio',
+    difficulty: 2,
+    frets: [2, 2, 2, 0],
+    fingers: [1, 2, 3, 0],
+    notes: ['A', 'D', 'F#', 'A'],
+    tip: 'Alinea los dedos 1, 2 y 3 en el traste 2 (cuerdas G, C y E). Si tienes dedos anchos, puedes hacer media cejilla con el dedo 1 o 2 dejando A al aire.',
+  },
+  {
+    id: 'A',
+    name: 'A',
+    fullName: 'La Mayor',
+    category: 'intermedio',
+    difficulty: 1,
+    frets: [2, 1, 0, 0],
+    fingers: [2, 1, 0, 0],
+    notes: ['A', 'C#', 'E', 'A'],
+    tip: 'Dedo 2 (Medio) en G2 y dedo 1 (Índice) en C1. Muy parecido a F, pero subiendo el dedo 1 una cuerda.',
+  },
+  {
+    id: 'E7',
+    name: 'E7',
+    fullName: 'Mi Séptima',
+    category: 'septima',
+    difficulty: 2,
+    frets: [1, 2, 0, 2],
+    fingers: [1, 2, 0, 3],
+    notes: ['G#', 'D', 'E', 'B'],
+    tip: 'Dedo 1 en G1, dedo 2 en C2 y dedo 3 en A2. La 2ª cuerda (E) suena al aire.',
+  },
+  {
+    id: 'Bb',
+    name: 'Bb',
+    fullName: 'Si Bemol Mayor',
+    category: 'intermedio',
+    difficulty: 3,
+    frets: [3, 2, 1, 1],
+    fingers: [3, 2, 1, 1],
+    barreFret: 1,
+    notes: ['Bb', 'D', 'F', 'Bb'],
+    tip: '¡Tu primera semi-cejilla! Tumba el dedo 1 (Índice) para pisar a la vez E1 y A1, luego pon el dedo 2 en C2 y el dedo 3 en G3.',
+  },
+  {
+    id: 'Bm',
+    name: 'Bm',
+    fullName: 'Si Menor',
+    category: 'menor',
+    difficulty: 3,
+    frets: [4, 2, 2, 2],
+    fingers: [3, 1, 1, 1],
+    barreFret: 2,
+    notes: ['B', 'D', 'F#', 'B'],
+    tip: 'Cejilla completa con el dedo 1 (Índice) en el traste 2 (puedes apoyarle el dedo 2 encima para hacer fuerza) y dedo 3 (Anular) en G4.',
+  },
+];
+
+export const CHORD_MAP: Record<string, ChordDefinition> = Object.fromEntries(
+  CHORDS.map((c) => [c.id, c])
+);
