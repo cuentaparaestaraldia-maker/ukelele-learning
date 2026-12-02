@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  base: '/ukelele-learning/',
   plugins: [
     react(),
     tailwindcss(),
@@ -19,6 +20,8 @@ export default defineConfig({
         background_color: '#FDFBF7',
         display: 'standalone',
         lang: 'es',
+        start_url: '/ukelele-learning/',
+        scope: '/ukelele-learning/',
         icons: [
           {
             src: 'favicon.svg',

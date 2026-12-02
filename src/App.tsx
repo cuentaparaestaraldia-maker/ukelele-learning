@@ -59,7 +59,11 @@ export function App() {
             onClick={() => handleNavigate('inicio')}
             className="flex items-center gap-2.5 text-left"
           >
-            <img src="/favicon.svg" alt="UkeQuest" className="w-9 h-9 rounded-xl shadow-xs" />
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt="UkeQuest"
+              className="w-9 h-9 rounded-xl shadow-xs"
+            />
             <div>
               <div className="text-base font-extrabold tracking-tight text-stone-900 leading-none">
                 UkeQuest
